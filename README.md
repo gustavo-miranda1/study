@@ -1,0 +1,2 @@
+# study
+sci comp master
