@@ -1,0 +1,99 @@
+"THE TALK"
+
+by Scott Aaronson & Zach Weinersmith
+
+
+
+Mom: What are you reading?!
+
+Son: Nothing! Nothing!
+
+Mom: You're growing up so fast. I... I think it's time you and I had... "The Talk." The quantum computing talk.
+
+Son: No! It'll be awkward! Look, I have internet access. I know all about what particles do when nobody's looking!
+
+Mom: So you know what a qubit is?
+
+Son: Of course! It's a quantum bit! You know... a classical bit is either 0 or 1. On or off. But, when a 0 and 1 love each other very much, sometimes they make a qubit, which is, like, BOTH 0 and 1 at the same time. Together. In parallel. "In superposition." Just like Schrödinger's cat is both dead and alive.
+
+Mom: So, how would these quantum superpositions help with computation?
+
+Son: Easy! With two qubits, there are four possibilities: 00, 01, 10, 11. With three qubits, there are eight possibilities, and so on, the number doubling with each qubit you add. So, with quantum computers, you'd just get all these possibilities working on your problem in parallel, each one trying a different potential answer...
+
+Mom: I wish you wouldn't read those magazines. They're bad for children.
+
+Son: I'm not a child!
+
+Mom: *sigh*
+
+Mom: Honey, I think you're old enough to know the truth about quantum mechanics. Quantum superposition... it doesn't mean 0 and 1 at the same time. At least, not the way you think.
+
+Son: So, it's not really 0 and 1? Oh! Okay wait, I've got it. It's 0 OR 1, but we just don't know! And, when you look, the universe picks a random possibility. God playing dice!
+
+Son: But, if that's so... then what's the big deal about quantum computing?
+
+Mom: Sweetie, superposition doesn't mean "and," but it also doesn't mean "or." It means a complex linear combination of a 0 state and a 1 state. You should think of it as a new ontological category: a way of combining things that doesn't really map onto any classical concept.
+
+Son: Wait. You guys put complex numbers in your ontologies?
+
+Mom: We do. And we enjoy it.
+
+Son: Ewww. Wait a minute... that means a qubit corresponds to a unit vector in two-dimensional Hilbert space!
+
+Mom: Yes! Quantum mechanics is just a certain generalization of probability. But the probability you learned in preschool only allowed for real numbers between 0 and 1. Quantum mechanics has probability AMPLITUDES, and they can be positive or negative or even complex. When you make a measurement, there's a rule for converting these amplitudes into ordinary probabilities. But when you're not looking, the amplitudes... well, sometimes they do something very special and private with each other. Something very... INTIMATE.
+
+Son: Interference?
+
+Mom: Kids grow up so fast these days. Yes. If an event could happen one way with a positive amplitude, and another way with a negative amplitude, the two amplitudes can interfere destructively and cancel each other out. So the total amplitude is zero—
+
+Son: And the event doesn't happen at all!
+
+Mom: Exactly! That's what makes quantum mechanics different from regular old probability. In quantum computing, the whole idea is just to choreograph a pattern of interference where the paths leading to each wrong answer interfere destructively and cancel out, while the paths leading to the right answer reinforce each other.
+
+Son: And that gives your computer a huge speed boost!
+
+Mom: Well, we only know how to do that for a few special problems. The important thing for you to understand is that quantum computing isn't just a matter of trying all the answers in parallel.
+
+Son: Then why did the popular articles lie to me about that?!
+
+Mom: For generations, physicists had a custom when discussing these matters with outsiders. They wanted to avoid being too... graphic. Too explicit. Too... *gulp* ...mathematically precise. Why... when my grandpa taught ME about quantum computing, it was always just, "Sweetie, imagine there's a cat in a box." We live in a more open culture now. And, kids these days are publishing their first quantum computing papers younger and younger. Your father and I weren't sure it was time to tell you all this, but you're growing up, and we didn't want you to... make a MISTAKE.
+
+Mom: What is it? You can tell me.
+
+Son: Some of the other kids at school are already doing quantum interference experiments.
+
+Mom: Oh? And just WHAT do they say they're interfering with?
+
+Son: Lots of stuff. Their own hands. Gerbils and frogs, even.
+
+Mom: Sweetie, they're not. No one has ever created quantum interference with an object that size. It's just a fantasy some people talk about in magazines sometimes. You'll learn when you're older that a qubit is finicky. It won't interfere unless it's incredibly well-isolated from its environment. Otherwise, it's as if the rest of the universe is constantly staring at the qubit, and the qubit gets bashful and can't... you know... PERFORM. And the bigger something is, the harder it is to isolate. And that's why qubits are usually too small to see with the naked eye. It's not the size that matters. It's the rotation through complex vector space.
+
+Son: Thanks, Mom.
+
+Son: Hey, Mom?
+
+Mom: Yeah?
+
+Son: What about all the other stuff like Heisenberg's Uncertainty Principle or wave-particle duality or tunneling through walls? I've heard that some people even like getting spooky action at a distance. If I don't know that stuff... the first time I publish... everyone will laugh at me!
+
+Mom: Relax. It's all just different consequences of one fact: classical events have probabilities, and quantum events have amplitudes. Remember that, and you'll do just fine.
+
+Son: Guess I won't be needing these any more! [holding magazines, including "X-treamTek: Will the next iPhone be... Quantum?"]
+
+Mom: You never did, buddy. You never did.
+
+
+
+[Closing PSA text]
+
+THIS HAS BEEN A PUBLIC SERVICE ANNOUNCEMENT
+
+IF YOU DON'T TALK TO YOUR KIDS ABOUT QUANTUM COMPUTING...
+
+SOMEONE ELSE WILL.
+
+
+
+[Open book text]
+
+"Quantum computing and consciousness are both weird, and therefore equivalent."
