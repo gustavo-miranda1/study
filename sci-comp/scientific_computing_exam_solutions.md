@@ -78,27 +78,75 @@ Memory only stores bits (`0`s and `1`s) — the **same** 8 bits mean different n
 
 ## Task 2: Complexity of code [10 points]
 
-To find Big-$\mathcal{O}$ complexity, count how many times the constant-time `...` body runs as a function of $n$ (and $m$), then drop constant factors and lower-order terms. Testing a small number like $n = 4$ or $n = 6$ makes each pattern easy to spot.
+In Big-$\mathcal{O}$ analysis, your goal is to **count how many times the `...` line runs** as a function of $n$ (and $m$), then drop constant multipliers and smaller terms. Plugging in a small concrete number like $n = 4$ or $n = 6$ makes every pattern easy to see.
 
-* **a) Nested loop `for i = 0 to n-1:` / `for j = 1 to i*i:` $\to \mathcal{O}(n^3)$**
-  For $n = 4$, the inner loop runs $0, 1, 4, 9$ times ($= i^2$ for each $i$). Summing up:
-  $$\sum_{i=0}^{n-1} i^2 = \frac{(n-1)n(2n-1)}{6} \approx \frac{1}{3}n^3 = \mathbf{\mathcal{O}(n^3)}$$
-  *(General rule: $\sum_{i=1}^n i^p = \mathcal{O}(n^{p+1})$.)*
+### a) `for i = 0 to n-1:` / `for j = 1 to i*i:` $\to \mathcal{O}(n^3)$
 
-* **b) Multiplicative loop `i = 1; while i < n: i = 3 * i` $\to \mathcal{O}(\log n)$**
-  After $k$ steps, $i = 3^k$ (`1, 3, 9, 27, ...`). The loop stops when $3^k \ge n$, i.e. $k = \lceil \log_3 n \rceil = \mathbf{\mathcal{O}(\log n)}$ (log bases only differ by a constant factor).
+Try $n = 4$ and count how many times the inner loop runs for each `i`:
+* `i = 0`: `j = 1 to 0` $\to 0$ times
+* `i = 1`: `j = 1 to 1` $\to 1$ time ($= 1^2$)
+* `i = 2`: `j = 1 to 4` $\to 4$ times ($= 2^2$)
+* `i = 3`: `j = 1 to 9` $\to 9$ times ($= 3^2$)
 
-* **c) Step-size loop `for i = 1 to n: j = i; while j <= n: j = j + i` $\to \mathcal{O}(n \log n)$**
-  For $n = 6$, the inner loop runs $6, 3, 2, 1, 1, 1$ times ($\lfloor n/i \rfloor$ per outer iteration — much faster than $\mathcal{O}(n^2)$!):
-  $$\sum_{i=1}^{n} \left\lfloor \frac{n}{i} \right\rfloor \le n \left(1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{n}\right) = n H_n = \mathbf{\mathcal{O}(n \log n)}$$
-  *(Harmonic series $H_n \approx \ln n$.)*
+For general $n$, add up the squares:
+$$0^2 + 1^2 + 2^2 + \dots + (n-1)^2 = \frac{(n-1)n(2n-1)}{6} \approx \frac{1}{3}n^3 = \mathbf{\mathcal{O}(n^3)}$$
+* **Intuition:** Outer loop runs $n$ times, inner loop runs up to $\sim n^2$ times $\implies n \cdot n^2 = n^3$.
+* **General rule:** $\sum_{i=1}^n i^p = \mathcal{O}(n^{p+1})$.
 
-* **d) $m$ queries in an unsorted array of size $n$:**
-  * **(i) Linear search $\to \mathcal{O}(m \cdot n)$:** Each of the $m$ queries scans up to all $n$ elements ($\mathcal{O}(n)$ per query).
-  * **(ii) Hash set $\to \mathcal{O}(n + m)$ (expected):** A hash set maps each element directly to a table slot via a hash function, giving $\mathcal{O}(1)$ average time per insert or lookup — so building the set takes $n \cdot \mathcal{O}(1) = \mathcal{O}(n)$, the $m$ queries take $m \cdot \mathcal{O}(1) = \mathcal{O}(m)$, and since they run sequentially, total time is $\mathbf{\mathcal{O}(n + m)}$.
+---
 
-* **e) Recursive function `g(n) = g(n-1) + g(n-1)` $\to \mathcal{O}(2^n)$**
-  Even though both terms are identical, the computer evaluates `g(n-1)` **twice** from scratch, doubling the number of calls at every level ($1 + 2 + 4 + \dots + 2^{n-1} = 2^n - 1 = \mathbf{\mathcal{O}(2^n)}$).
+### b) `i = 1; while i < n: i = 3 * i` $\to \mathcal{O}(\log n)$
+
+Watch what values `i` takes after each step:
+* Start ($0$ steps): `i = 1` $= 3^0$
+* After $1$ step: `i = 3` $= 3^1$
+* After $2$ steps: `i = 9` $= 3^2$
+* After $k$ steps: `i` $= 3^k$
+
+The loop stops when $3^k \ge n$, i.e. $k = \lceil \log_3 n \rceil$. In Big-$\mathcal{O}$, log bases only differ by a constant factor ($\log_3 n = \frac{\log_2 n}{\log_2 3}$), so we write **$\mathcal{O}(\log n)$**.
+* **Intuition:** Whenever a loop variable is **multiplied or divided by a constant** each step (`i *= 3`, `i /= 2`), it runs $\mathcal{O}(\log n)$ times.
+
+---
+
+### c) `for i = 1 to n: j = i; while j <= n: j = j + i` $\to \mathcal{O}(n \log n)$
+
+Don't jump to $\mathcal{O}(n^2)$ just because there are two nested loops up to $n$! Try $n = 6$ to see how fast the inner loop shrinks:
+* `i = 1`: `j` visits `1, 2, 3, 4, 5, 6` $\to 6$ times ($= 6/1$)
+* `i = 2`: `j` visits `2, 4, 6` $\to 3$ times ($= 6/2$)
+* `i = 3`: `j` visits `3, 6` $\to 2$ times ($= 6/3$)
+* `i = 4`: `j` visits `4` $\to 1$ time ($\lfloor 6/4 \rfloor$)
+* `i = 5`: `j` visits `5` $\to 1$ time ($\lfloor 6/5 \rfloor$)
+* `i = 6`: `j` visits `6` $\to 1$ time ($\lfloor 6/6 \rfloor$)
+
+Because `j` jumps by `i` each step, the inner loop runs $\lfloor n/i \rfloor$ times. Summing over all `i`:
+$$\frac{n}{1} + \frac{n}{2} + \frac{n}{3} + \dots + \frac{n}{n} = n \left(1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{n}\right) = n H_n = \mathbf{\mathcal{O}(n \log n)}$$
+*(The sum in parentheses is the **Harmonic series** $H_n$, which grows like $\ln n$, just like $\int_1^n \frac{1}{x}\,dx = \ln n$.)*
+
+---
+
+### d) Searching $m$ queries in an unsorted array of size $n$
+
+* **(i) Linear search $\to \mathcal{O}(m \cdot n)$:**
+  Because `v` is unsorted, checking if one query `x` is in `v` requires scanning up to all $n$ elements ($\mathcal{O}(n)$). Doing this for all $m$ queries in `q` takes $m \times n = \mathbf{\mathcal{O}(m \cdot n)}$.
+* **(ii) Hash set $\to \mathcal{O}(n + m)$ (expected):**
+  A hash set uses a hash function to jump directly to an element's slot in $\mathcal{O}(1)$ average time (no scanning), so the two sequential steps **add** instead of multiplying:
+  1. Build the hash set `s` by inserting all $n$ elements of `v`: $n \times \mathcal{O}(1) = \mathcal{O}(n)$.
+  2. Look up all $m$ queries in `s`: $m \times \mathcal{O}(1) = \mathcal{O}(m)$.
+  Total: **$\mathcal{O}(n + m)$**. *(Keep both $n$ and $m$ since we don't know which is larger.)*
+
+---
+
+### e) `g(n): if n <= 1: return 1; return g(n-1) + g(n-1)` $\to \mathcal{O}(2^n)$
+
+Even though both terms say `g(n-1)`, the computer does **not** reuse the first result — it evaluates `g(n-1)` **twice** from scratch. Draw the call tree for `g(4)`:
+* Level 0: `g(4)` $\to 1$ call
+* Level 1: `g(3)`, `g(3)` $\to 2$ calls
+* Level 2: `g(2)`, `g(2)`, `g(2)`, `g(2)` $\to 4$ calls
+* Level 3: `g(1)` $\times 8 \to 8$ calls
+
+Every time $n$ increases by $1$, the number of calls **doubles**:
+$$1 + 2 + 4 + \dots + 2^{n-1} = 2^n - 1 = \mathbf{\mathcal{O}(2^n)}$$
+*(By contrast, if you wrote `val = g(n-1); return val + val`, it would only make 1 recursive call per level and drop to $\mathcal{O}(n)$.)*
 
 > [!TIP]
 > **5 patterns to recognize on sight:**
