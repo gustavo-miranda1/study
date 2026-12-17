@@ -174,8 +174,16 @@ which is always even. Seven vertices of degree 3 would give a degree sum of $7 \
 ### b) Trees and spanning trees [2 P]
 
 * **Tree:** A connected, acyclic (cycle-free) undirected graph.
-* **Number of edges in a tree with $n$ vertices:** $n - 1$.
-* **Edges to remove from a connected graph with $n$ vertices and $m$ edges:** $m - (n - 1) = \mathbf{m - n + 1}$.
+  * Think of it as a "bare-minimum road network": every vertex is reachable from every other vertex, with zero loops.
+* **Number of edges in a tree with $n$ vertices:** **$n - 1$**.
+  * Remove 1 edge $\implies$ disconnects; add 1 edge $\implies$ creates a cycle. *(Example: 4 cities need $4 - 1 = 3$ roads, e.g. `A–B–C–D` or a star.)*
+* **What is a *spanning* tree?** Given a connected graph $G$ with extra edges/cycles, a spanning tree keeps **all $n$ vertices** (*"spanning"* = reaches every vertex) and drops redundant edges until what remains is a **tree** (still connected, no cycles).
+* **Edges to remove from a connected graph with $n$ vertices and $m$ edges:**
+  $$m - (n - 1) = \mathbf{m - n + 1}$$
+  * *Mini-example:* A square with a diagonal has $n = 4$ vertices and $m = 5$ edges. Any spanning tree on 4 vertices must have $4 - 1 = 3$ edges, so you remove $5 - 3 = 2$ edges.
+
+> [!TIP]
+> **Connection to Tasks 3c & 4a:** Both the **BFS tree** (Task 3c: $n=6, m=7 \implies$ keeps $5$ edges, drops $2$) and the **Minimum Spanning Tree** (Task 4a: $n=6, m=9 \implies$ keeps $5$ edges, drops $4$) are spanning trees!
 
 ---
 
