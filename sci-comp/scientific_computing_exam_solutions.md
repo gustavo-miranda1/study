@@ -189,33 +189,40 @@ which is always even. Seven vertices of degree 3 would give a degree sum of $7 \
 
 ### c) Breadth-First Search from vertex `1` [3 P]
 
-Adjacency lists (undirected, sorted in increasing order):
-* `1`: `[2, 3]`
-* `2`: `[1, 4]`
-* `3`: `[1, 4, 6]`
-* `4`: `[2, 3, 5]`
-* `5`: `[4, 6]`
-* `6`: `[3, 5]`
+**How BFS uses a queue (waiting line):**
+A **queue** works like a supermarket line (**First In, First Out**): **enqueue** joins the *back* of the line, and **pop (dequeue)** serves the vertex at the *front*.
+When the vertex at the front gets its turn:
+1. Check its neighbours in **increasing order**.
+2. For each **unvisited** neighbour: mark it **visited** immediately, add it to the **back** of the line, and add that edge to the **BFS tree**.
+3. For each **already visited** neighbour: **skip it** (do not add that edge to the tree).
 
-**Queue trace:**
-1. Enqueue `1` (level 0).
-2. Pop `1` → visit `2, 3` (level 1). Queue: `[2, 3]`.
-3. Pop `2` → visit `4` (level 2). Queue: `[3, 4]`.
-4. Pop `3` → `4` is already visited; visit `6` (level 2). Queue: `[4, 6]`.
-5. Pop `4` → visit `5` (level 3). Queue: `[6, 5]`.
-6. Pop `6, 5` → all neighbours already visited.
+**Adjacency lists** (undirected, sorted): `1: [2, 3]`, `2: [1, 4]`, `3: [1, 4, 6]`, `4: [2, 3, 5]`, `5: [4, 6]`, `6: [3, 5]`.
 
-* **Visit order:** `1, 2, 3, 4, 6, 5`
-* **BFS tree edges:** `{1, 2}, {1, 3}, {2, 4}, {3, 6}, {4, 5}`
+Start at `1`: mark `1` visited $\implies$ **Line:** `[1]`
+
+| Step | Front of line (Pop) | Neighbours (sorted) | What happens? | Line (Queue) after |
+|---|---|---|---|---|
+| 1 | **`1`** | `2`, `3` | Both unvisited $\to$ discover **`2`** & **`3`**, add `1–2`, `1–3` | `[2, 3]` |
+| 2 | **`2`** | `1`, `4` | `1` visited; discover **`4`**, add `2–4` | `[3, 4]` |
+| 3 | **`3`** | `1`, `4`, `6` | `1` & `4` visited (skip `3–4`!); discover **`6`**, add `3–6` | `[4, 6]` |
+| 4 | **`4`** | `2`, `3`, `5` | `2` & `3` visited; discover **`5`**, add `4–5` | `[6, 5]` |
+| 5 | **`6`** | `3`, `5` | `3` & `5` visited (skip `6–5`!) | `[5]` |
+| 6 | **`5`** | `4`, `6` | `4` & `6` visited | `[]` (done!) |
+
+* **Visit order:** `1, 2, 3, 4, 6, 5` *(note: `6` comes before `5` because `3` is ahead of `4` in the line)*
+* **BFS tree edges:** `{1, 2}, {1, 3}, {2, 4}, {3, 6}, {4, 5}` *(drops `{3, 4}` and `{5, 6}`)*
 * **Depth:** **3** (longest path from root `1` is `1 → 2 → 4 → 5`).
 
-```mermaid
-graph TD
-    1((1)) --- 2((2))
-    1 --- 3((3))
-    2 --- 4((4))
-    3 --- 6((6))
-    4 --- 5((5))
+```text
+  Original graph (7 edges)          BFS tree from 1 (5 edges, depth 3)
+
+          1                                 1          <- level 0
+         / \                               / \
+        2   3                             2   3        <- level 1
+        | / |                             |   |
+        4   6                             4   6        <- level 2
+         \ /                              |
+          5                               5            <- level 3
 ```
 
 > [!WARNING]
@@ -263,6 +270,34 @@ graph LR
 
 ### b) Counterexample for Dijkstra's algorithm with one negative arc [3 P]
 
+#### First: How Dijkstra works normally (non-negative weights)
+
+Dijkstra finds shortest paths from a start vertex `s` by repeating two steps until all vertices are finalized:
+1. Pick the **unfinalized** vertex with the **smallest tentative distance** `d[x]` and **permanently finalize** (lock in) it.
+2. **Relax** its outgoing arcs: for each arc `x → y` with weight `w`, if `d[x] + w < d[y]` (and `y` is not finalized), update `d[y] = d[x] + w`.
+
+*Regular example:* `s → u` (weight `1`), `s → v` (weight `4`), `u → v` (weight `2`).
+
+```mermaid
+flowchart LR
+    s1((s)) -->|1| u1((u))
+    s1 -->|4| v1((v))
+    u1 -->|2| v1
+```
+
+| Step | Finalize (min unfinalized) | Relax outgoing arcs | `d[s]` | `d[u]` | `d[v]` |
+|---|---|---|---|---|---|
+| Init | — | Start at `s` | `0` | `∞` | `∞` |
+| 1 | **`s`** (`0`) | `s → u`: `0+1=1`; `s → v`: `0+4=4` | **0** | `1` | `4` |
+| 2 | **`u`** (`1 < 4`) | `u → v`: `1+2=3 < 4` $\implies$ update `d[v] = 3` | **0** | **1** | `3` |
+| 3 | **`v`** (`3`) | none | **0** | **1** | **3** |
+
+*(Bold = finalized. Because all weights are $\ge 0$, once a vertex is finalized, no longer path through remaining vertices can ever shrink its distance.)*
+
+---
+
+#### Now: Why it breaks with a negative arc (Exam Solution)
+
 ```mermaid
 flowchart LR
     s((s)) -->|2| u((u))
@@ -272,13 +307,13 @@ flowchart LR
 
 * **Trace from `s`:**
   1. Start: `d[s] = 0`, relax `s → u` (`d[u] = 2`) and `s → v` (`d[v] = 1`).
-  2. Next minimum is `v` (`d[v] = 1`), so Dijkstra **permanently finalizes** `d[v] = 1`.
+  2. Next minimum is `v` (`d[v] = 1 < 2`), so Dijkstra **permanently finalizes** `d[v] = 1`.
   3. Next is `u` (`d[u] = 2`). Relaxing `u → v` would give `2 + (-3) = -1 < 1`, **but `v` is already finalized**, so `d[v]` is never updated.
 * **Wrong result:** Dijkstra outputs `d[v] = 1`, whereas the true shortest path `s → u → v` has length `-1`.
 * **Which step goes wrong:** The greedy step that permanently fixes the vertex with minimum tentative distance assumes no unvisited path can later become shorter — an assumption that breaks when negative weights exist.
 
 > [!TIP]
-> **What to remember:** Keep this exact 3-node triangle (`s → v` cheap, `s → u` slightly more expensive, `u → v` negative) memorized! It has only 3 vertices, 3 arcs, 1 negative weight, and no negative cycles.
+> **What to remember:** Keep this exact 3-node triangle (`s → v` cheap, `s → u` slightly more expensive, `u → v` negative) memorized! Compare it directly to the regular example above: with positive weights `u` gets finalized *before* `v` (so `u → v` can still improve `d[v]`); with the negative arc, `v` gets locked in *too early*.
 
 ---
 
@@ -368,6 +403,7 @@ $$\begin{aligned}
 > [!IMPORTANT]
 > **Quick recipe for taking the dual of standard $\min c^\top x \text{ s.t. } Ax \ge b, \, x \ge 0$:**
 > * Swap $\min \leftrightarrow \max$, swap $c \leftrightarrow b$, transpose $A \to A^\top$, flip $\ge \leftrightarrow \le$.
+> * **Weak Duality direction:** It never depends on "primal vs. dual", only on `min` vs. `max` — **any feasible $\min$ value $\ge$ any feasible $\max$ value**!
 > * Always verify **all 3 things** when certifying optimality via duality: (1) primal feasibility, (2) dual feasibility, (3) equal objective values.
 
 ---
@@ -402,23 +438,42 @@ $$\begin{aligned}
 
 > [!TIP]
 > **What to remember for IP modeling:**
+> * **Rule of thumb for helper variables:** The solver can't read English! Whenever you introduce a new variable (like $y_t$), ask: *"What stops the solver from cheating and setting $y_t = 0$?"* — here, $x_{ct} \le y_t$ forces $y_t = 1$ whenever a course uses slot $t$ (and the $\min$ objective pushes $y_t$ to $0$ when empty).
 > * Never forget the **quantifiers** ($\forall c \in C$, $\forall t \in T$) and **variable domains** ($x_{ct} \in \{0, 1\}$, $y_t \in \{0, 1\}$) — graders routinely deduct points when these are omitted.
-> * For "count how many bins/slots are used", always introduce an indicator variable $y_t \in \{0, 1\}$ and link it with $x_{ct} \le y_t$ (this disaggregated form is tighter than $\sum_c x_{ct} \le |C| y_t$ and gives a better LP relaxation!).
+> * The disaggregated linking constraint $x_{ct} \le y_t$ is tighter than $\sum_c x_{ct} \le |C| y_t$ and gives a better LP relaxation.
 > * Notice that this problem is literally **Graph Coloring** in disguise!
 
 ---
 
 ### b) Graphical IP and Branch and Bound [5 P]
 
-$$\max \; x + 3y \quad \text{s.t.} \quad y \le 7 - 2x, \quad y \le 2x - 3, \quad x, y \ge 0, \quad x, y \in \mathbb{Z}$$
+$$\max \; x + 3y \quad \text{s.t.} \quad 2x + y \le 7, \quad 2x - y \ge 3, \quad x, y \ge 0, \quad x, y \in \mathbb{Z}$$
 
 **(i) LP relaxation vs. IP [3 P]:**
-* The LP feasible region is the **triangle** with vertices $(1.5, 0)$, $(3.5, 0)$, and $(2.5, 2)$.
-* **All integer points in the feasible region:** $(2, 0)$, $(2, 1)$, $(3, 0)$, $(3, 1)$.
-* **LP relaxation optimum:** $(x, y) = (2.5, 2)$ with $z_{\text{LP}} = 2.5 + 3(2) = \mathbf{8.5}$.
-* **Integer optimum:** $(x, y) = (3, 1)$ with $z_{\text{IP}} = 3 + 3(1) = \mathbf{6}$.
+
+1. **Find the corners (vertices) of the LP feasible region** by intersecting pairs of the active boundary lines (**Line 1:** $2x + y = 7$, **Line 2:** $2x - y = 3$, **$x$-axis:** $y = 0$):
+   * **Line 2 $\cap$ $x$-axis ($y = 0$):** $2x - 0 = 3 \implies x = 1.5 \implies \mathbf{(1.5, 0)}$ *(satisfies Line 1: $3 \le 7$ ✓)*.
+   * **Line 1 $\cap$ $x$-axis ($y = 0$):** $2x + 0 = 7 \implies x = 3.5 \implies \mathbf{(3.5, 0)}$ *(satisfies Line 2: $7 \ge 3$ ✓)*.
+   * **Line 1 $\cap$ Line 2:** Add $2x + y = 7$ and $2x - y = 3$ so $+y$ and $-y$ cancel:
+     $$4x = 10 \implies x = 2.5, \quad y = 7 - 2(2.5) = 2 \implies \mathbf{(2.5, 2)}$$
+   *(So the LP feasible region is the triangle with vertices $(1.5, 0)$, $(3.5, 0)$, and $(2.5, 2)$.)*
+
+2. **Find the LP relaxation optimum** (by the Fundamental Theorem of LP, a bounded LP always achieves its optimum at a corner — just test all 3 vertices in $z = x + 3y$):
+   * $(1.5, 0) \implies 1.5 + 3(0) = 1.5$
+   * $(3.5, 0) \implies 3.5 + 3(0) = 3.5$
+   * $(2.5, 2) \implies 2.5 + 3(2) = \mathbf{8.5}$ $\implies$ **LP optimum is $(2.5, 2)$ with $z_{\text{LP}} = 8.5$**.
+
+3. **Find the integer optimum** by checking all integer points inside the triangle ($x \in \{2, 3\}$, and $y \le \min(7 - 2x, \, 2x - 3)$):
+   * $(2, 0) \implies z = 2$
+   * $(2, 1) \implies z = 5$
+   * $(3, 0) \implies z = 3$
+   * $(3, 1) \implies z = \mathbf{6}$ $\implies$ **Integer optimum is $(3, 1)$ with $z_{\text{IP}} = 6$**.
 
 **(ii) Branch-and-bound tree (branching on $x$ only) [2 P]:**
+
+At the root, $x = 2.5$ is fractional, so we branch into **$x \le 2$** and **$x \ge 3$**:
+* **Left child ($x \le 2$):** Cutting the triangle at $x = 2$ gives new top corner where $x = 2$ meets Line 2 ($y = 2(2) - 3 = 1$) $\implies$ LP optimum **$(2, 1)$**, $z = 5$.
+* **Right child ($x \ge 3$):** Cutting the triangle at $x = 3$ gives new top corner where $x = 3$ meets Line 1 ($y = 7 - 2(3) = 1$) $\implies$ LP optimum **$(3, 1)$**, $z = 6$.
 
 ```mermaid
 flowchart TD
