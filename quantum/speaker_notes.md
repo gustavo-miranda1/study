@@ -1,27 +1,27 @@
 # Slide Content & Speaker Notes: QUBO and Quantum Computing
 
-**Format:** 2 students × 20 minutes (21 slides total)  
-**Style:** Plain, accessible language — easy to follow, easy to explain in your own words, and safe for Q&A.
+**Format:** 2 students × 20 minutes (20 slides total — 12 slides in Part 1, 8 slides in Part 2)  
+**Style:** Plain, accessible language — easy to follow, easy to explain in your own words, balanced in difficulty, and structured so each half stands on its own.
 
 ---
 
-# Part 1 (Student 1 — 20 min, Slides 1–10)
-## *What Quantum Computing Is & How It Works*
+# Part 1 (Student 1 — 20 min, Slides 1–12)
+## *Hardware, Circuit Model & Grover’s Algorithm*
 
 ---
 
 ### Slide 1: Title & Roadmap *(1 min)*
 **On the slide:**
 - **Title:** QUBO and Quantum Computing — An Introduction
-- **Part 1 (20 min):** What a quantum computer is & how it works
-- **Part 2 (20 min):** Algorithms, optimization (QUBO), & reality check
+- **Part 1 (20 min):** Hardware, circuit model & Grover’s algorithm
+- **Part 2 (20 min):** Hidden structure, optimization (QUBO) & reality check
 
 **What to say:**
-> Today we’re introducing quantum computing and QUBO before Prof. Koch dives deeper into the optimization side. Because quantum computing is surrounded by a lot of hype and confusing physics jargon, our goal is to keep things simple and clear. In the first 20 minutes, I’ll explain what quantum computers actually do—without heavy physics—and look at the basic building blocks. Then in the second half, we’ll look at how quantum algorithms work, how they connect to optimization problems like QUBO, and what today’s hardware can and cannot do.
+> Today we’re introducing quantum computing and QUBO before Prof. Koch dives deeper into the optimization side. Because quantum computing is surrounded by a lot of hype and confusing physics jargon, our goal is to keep things simple and clear. In this first 20-minute talk, I’ll explain what quantum hardware looks like compared to GPUs, build up the quantum circuit model using only basic linear algebra, and walk through our first real quantum algorithm, Grover’s search, along with its limits. Then Part 2 will look at structured speedups, optimization via QUBO, and the engineering reality check.
 
 ---
 
-### Slide 2: The Myth vs. Reality — "The Talk" *(2 min)*
+### Slide 2: The Myth vs. Reality — "The Talk" *(1.5 min)*
 *Source: `the quantum talk.txt`*
 
 **On the slide:**
@@ -40,7 +40,7 @@
 
 ---
 
-### Slide 3: What Is a QPU? (QPU vs. GPU) *(2 min)*
+### Slide 3: What Is a QPU? (QPU vs. GPU) *(1.5 min)*
 *Source: `what_is_a_qpu_nvidia_blogs.md`*
 
 **On the slide:**
@@ -59,7 +59,7 @@
 
 ---
 
-### Slide 4: Qubit Hardware & Hybrid Systems *(2 min)*
+### Slide 4: Qubit Hardware & Hybrid Systems *(1.5 min)*
 *Source: `what_is_a_qpu_nvidia_blogs.md`*
 
 **On the slide:**
@@ -70,7 +70,7 @@
 - **Hybrid Reality:** QPUs don't work alone — CPUs/GPUs handle control, readout, and most of the workflow.
 
 **What to say:**
-> Right now, nobody knows which hardware design will win, so companies are trying several approaches. The most common is **superconducting qubits**, used by IBM and Google, which have to sit inside huge chandelier-like refrigerators cooled to near absolute zero. Others use **photons**—particles of light—guided by lasers, which don't need giant fridges but have their own control challenges. And there is **quantum annealing**, an analog approach designed only for optimization problems, which we’ll come back to in Part 2.
+> Right now, nobody knows which hardware design will win, so companies are trying several approaches. The most common is **superconducting qubits**, used by IBM and Google, which have to sit inside huge chandelier-like refrigerators cooled to near absolute zero. Others use **photons**—particles of light—guided by lasers, which don't need giant fridges but have their own control challenges. And there is **quantum annealing**, an analog approach designed only for optimization problems, which Part 2 will dive into.
 >
 > One practical takeaway: a quantum computer is never a standalone box. It always works in a **hybrid** setup with classical CPUs and GPUs that send instructions, read out the results, and run the rest of the program.
 
@@ -79,7 +79,7 @@
 
 ---
 
-### Slide 5: Qubits & Superposition (Without the Physics) *(2.5 min)*
+### Slide 5: Qubits & Superposition (Without the Physics) *(2 min)*
 *Source: `1708.03684.pdf` (Sec. 1.3, 2, 2.1)*
 
 **On the slide:**
@@ -101,7 +101,7 @@
 
 ---
 
-### Slide 6: Multi-Qubit States — Product States vs. Entanglement *(2.5 min)*
+### Slide 6: Multi-Qubit States — Product States vs. Entanglement *(2 min)*
 *Source: `1708.03684.pdf` (Sec. 2.2, Examples 5–6)*
 
 **On the slide:**
@@ -124,7 +124,7 @@
 
 ---
 
-### Slide 7: Quantum Gates & Circuits *(2.5 min)*
+### Slide 7: Quantum Gates & Circuits *(1.5 min)*
 *Source: `1708.03684.pdf` (Sec. 3, 3.1)*
 
 **On the slide:**
@@ -146,7 +146,7 @@
 
 ---
 
-### Slide 8: The 4 Core Gates You Actually Need *(2 min)*
+### Slide 8: The 4 Core Gates You Actually Need *(1.5 min)*
 *Source: `1708.03684.pdf` (Sec. 3.4)*
 
 **On the slide:**
@@ -170,7 +170,7 @@
 
 ---
 
-### Slide 9: Measurement, Collapse, & No-Cloning *(2.5 min)*
+### Slide 9: Measurement, Collapse, & No-Cloning *(1.5 min)*
 *Source: `1708.03684.pdf` (Sec. 3.2, 3.3)*
 
 **On the slide:**
@@ -193,45 +193,21 @@
 
 ---
 
-### Slide 10: Part 1 Recap & Handoff *(1 min)*
-*Source: `1708.03684.pdf` (Sec. 3.5)*
-
-**On the slide:**
-- **Recap:**
-  - Qubits = $2^q$ amplitudes (superposition + entanglement)
-  - Gates = unitary, linear, reversible operations
-  - Measurement = one probabilistic sample + collapse
-- **Question for Part 2:** *"We can create a superposition of all $2^q$ candidate solutions in just $q$ steps—so can we solve NP-hard problems instantly?"*
-
-**What to say:**
-> To wrap up Part 1: we have qubits living in an exponentially large space of amplitudes, unitary gates that manipulate them linearly, and measurement that collapses everything down to one answer. That leaves us with the million-dollar question for Part 2: since $q$ Hadamard gates can create a superposition of all $2^q$ possible bitstrings, can we just plug in an NP-hard problem and solve it instantly? I’ll hand over to [Student 2] to answer that.
-
----
-
-# Clean Midpoint (20:00) — Handover to Student 2
-
----
-
-# Part 2 (Student 2 — 20 min, 11 slides)
-## *Algorithms, Optimization (QUBO), & Reality Check*
-
----
-
-### Slide 11: Why Superposition Alone Fails on SAT *(2 min)*
+### Slide 10: Why Superposition Alone Fails on SAT *(1.5 min)*
 *Source: `1708.03684.pdf` (Sec. 3.5) & `quant-ph 0502072.pdf` (Sec. 4)*
 
 **On the slide:**
-- Suppose we put all $2^q$ assignments of a SAT formula into superposition and evaluate $f(\vec{j})$:
+- We can prepare a uniform superposition of all $2^q$ assignments in $q$ gates and evaluate a SAT formula $f(\vec{j})$:
   $$\frac{1}{\sqrt{2^q}} \sum_{\vec{j}} |\vec{j}\rangle |f(\vec{j})\rangle$$
 - **What happens when we measure?**
-  - Every assignment has the same probability $\frac{1}{2^q}$.
+  - Every assignment still has the same probability $\frac{1}{2^q}$.
   - If $\rho$ assignments satisfy the formula, chance of finding one = $\frac{\rho}{2^q}$.
 - **Result:** No better than picking a random guess classically!
 
 **What to say:**
-> Thanks [Student 1]. Let’s answer that question right away: **no**, superposition alone does not solve NP-hard problems.
+> This brings us to the million-dollar question: if $q$ Hadamard gates create a superposition of all $2^q$ bitstrings at once, can't we just solve NP-hard problems like SAT instantly?
 >
-> Imagine we have a SAT formula on $q$ variables. We apply Hadamard gates to get a uniform superposition of all $2^q$ possible assignments, and then we run a quantum circuit that checks whether each assignment satisfies the formula. It *looks* like we evaluated all $2^q$ answers at once!
+> Imagine we put all $2^q$ assignments of a SAT formula into superposition and run a quantum circuit that checks whether each assignment satisfies the formula. It *looks* like we evaluated all $2^q$ answers at once!
 >
 > But remember Slide 9: we have to measure to see the answer. Because every bitstring still has the exact same amplitude $\frac{1}{\sqrt{2^q}}$, measuring just picks one assignment uniformly at random. If only one assignment is right, our chance of seeing it is $\frac{1}{2^q}$—no better than flipping coins on a classical computer. To get a real speedup, an algorithm must **amplify** the amplitude of the right answer before we measure.
 
@@ -240,29 +216,11 @@
 
 ---
 
-### Slide 12: Two Ways Quantum Algorithms Use Interference *(1.5 min)*
-*Source: `1708.03684.pdf` (Sec. 1.1, 4–5)*
-
-**On the slide:**
-- **1. Amplitude Amplification (Grover's Algorithm)**
-  - Unstructured search ("needle in a haystack")
-  - Broadly applicable, **quadratic speedup**: $O(N) \to O(\sqrt{N})$
-- **2. Destructive Interference on Structure (Simon's $\to$ Shor's Algorithm)**
-  - Exploits hidden symmetry / periodicity
-  - Narrow problems, **exponential speedup**: $O(2^{n/2}) \to O(n)$
-
-**What to say:**
-> So how do quantum algorithms actually get a speedup? Nannicini’s tutorial highlights two famous examples that represent the two main tricks in quantum computing:
->
-> First is **Grover’s algorithm**, which uses **amplitude amplification**. It works on almost any unstructured search problem, but only gives a **quadratic** speedup. Second is **Simon’s algorithm**, which uses **destructive interference** to uncover a hidden pattern. It only works on very structured problems, but gives an **exponential** speedup—and it directly inspired Shor’s famous factoring algorithm. Notice that for both, we measure complexity by **query complexity**: how many times we call the black-box function.
-
----
-
-### Slide 13: Grover’s Algorithm — How It Works *(2.5 min)*
+### Slide 11: Grover’s Algorithm — How It Works *(2.5 min)*
 *Source: `1708.03684.pdf` (Sec. 5.2, Fig. 16)*
 
 **On the slide:**
-- **Problem:** Find 1 marked item out of $N = 2^n$ items using a black-box checker $f(x)$.
+- **Problem:** Find 1 marked item out of $N = 2^n$ unstructured items using a black-box checker $f(x)$ (measured in **query complexity**).
 - *(Visual: Nannicini's Fig. 16 — 4 simple bar charts)*
   1. **Start:** All $N$ bars have equal height ($\frac{1}{\sqrt{N}}$)
   2. **Sign flip (Oracle):** Flip the target bar negative
@@ -270,20 +228,20 @@
   4. **Repeat:** Target bar grows taller every step!
 
 **What to say:**
-> Let’s look at **Grover’s algorithm** visually—no heavy matrix math needed. Suppose we have $N$ items, and a black-box function marks one winning item.
+> So how *do* we amplify the right answer? The classic example is **Grover’s algorithm** for unstructured search—finding one marked item out of $N$ using a black-box checker, where we count how many times we query that oracle.
 >
-> We start in a uniform superposition, so every item has the same small positive amplitude—picture $N$ bars of equal height. Then we repeat two simple steps:
-> 1. **Sign flip:** The oracle recognizes the winning item and flips its bar upside down (making its amplitude negative).
+> We can see how it works visually without heavy matrix algebra. We start in a uniform superposition, so every item has the same small positive amplitude—picture $N$ bars of equal height. Then we repeat two simple steps:
+> 1. **Sign flip:** The oracle recognizes the winning item and flips its bar upside down, making its amplitude negative.
 > 2. **Inversion about the average:** Because that one bar is now negative, the overall average height drops slightly. Now we reflect every bar across that average line. The losing bars were slightly *above* average, so they shrink a bit. The winning bar was way *below* average, so reflecting it across the average shoots it **way up**!
 >
-> Every time we repeat these two steps, the winning bar gets taller and the losing bars get shorter, until measuring gives us the right answer with high probability.
+> Every time we repeat these two steps, the winning bar gets taller and the losing bars get shorter, until measuring gives us the right answer with high probability. That is interference in action.
 
 **If asked:** *Can the "inversion about the average" step actually be built out of simple gates?*  
 > Yes—Nannicini shows it decomposes into Hadamards, $X$ gates, and a multi-controlled $Z$ gate using only $O(n)$ basic gates.
 
 ---
 
-### Slide 14: Grover’s Algorithm — Speedup & Limits *(1.5 min)*
+### Slide 12: Grover’s Speedup, Limits & Part 1 Wrap-Up *(2 min)*
 *Source: `1708.03684.pdf` (Sec. 5.1, 5.3) & `quant-ph 0502072.pdf` (Sec. 4)*
 
 **On the slide:**
@@ -291,32 +249,59 @@
 - **Caveat 1 — Don't overshoot:** Too many iterations rotate the amplitude *back down*!
 - **Caveat 2 — Optimal bound (BBBV):** It is **proven** no quantum algorithm can beat $\Omega(\sqrt{N})$ for black-box search.
   - $\implies$ No brute-force exponential speedup for NP-complete problems!
+- **Part 1 Takeaway:** Superposition alone fails; interference gives $O(\sqrt{N})$ on unstructured search—and without problem structure, you cannot do better.
 
 **What to say:**
 > How fast is Grover? Classically, searching $N$ unsorted items takes $O(N)$ checks. Grover needs only about $\frac{\pi}{4}\sqrt{N}$ iterations—so searching 1 million items takes roughly 1,000 steps instead of 500,000 on average.
 >
-> There are two important caveats. First, you have to stop at the right number of steps: each iteration acts like a rotation, so if you keep going, you rotate *past* the answer and your success probability drops again. Second, a famous theorem (the BBBV lower bound) proves that $\sqrt{N}$ is the best *any* quantum computer can do for black-box search—because of the linearity of quantum mechanics. So for an NP-complete problem with $2^n$ possibilities, Grover cuts $2^n$ down to $2^{n/2}$: faster, yes, but still exponential!
+> There are two important caveats. First, you have to stop at the right number of steps: each iteration acts like a rotation, so if you keep going, you rotate *past* the answer and your success probability drops again. Second, a famous theorem—the **BBBV lower bound**—proves that $\sqrt{N}$ is the best *any* quantum computer can do for unstructured black-box search, because of the linearity of quantum mechanics. For an NP-complete problem with $2^n$ possibilities, Grover cuts $2^n$ down to $2^{n/2}$: faster, yes, but still exponential.
+>
+> To wrap up Part 1: quantum computing isn’t magic parallelism—it’s unitary linear algebra plus interference. Without structure, search caps out at a quadratic speedup. Which sets up the natural question for Part 2: *what if a problem DOES have hidden structure, can physics solve NP-hard optimization, and what are the real engineering limits?* I’ll hand over to [Student 2].
 
 **If asked:** *Does Grover speed up searching a normal database on disk?*  
 > No! Loading $N$ records into a quantum computer already takes $O(N)$ work—Prof. Koch will show more on this "fine print" right after us.
 
 ---
 
-### Slide 15: Simon’s Algorithm — Exploiting Hidden Structure *(2.5 min)*
+# Clean Midpoint (20:00) — Handover to Student 2
+
+---
+
+# Part 2 (Student 2 — 20 min, Slides 13–20)
+## *Hidden Structure, Optimization (QUBO) & Reality Check*
+
+---
+
+### Slide 13: Part 2 — Hidden Structure, QUBO & Reality *(1 min)*
+**On the slide:**
+- **Where we stand:** Unstructured quantum search (Grover) caps at a **quadratic** speedup ($O(\sqrt{N})$).
+- **Three questions for Part 2:**
+  1. **Hidden structure:** When *do* quantum algorithms achieve an **exponential** speedup?
+  2. **Optimization & QUBO:** Can physics or quantum annealing solve NP-hard problems?
+  3. **Reality check:** Why is building useful quantum hardware so hard, and how much of the hype is real?
+
+**What to say:**
+> Thanks [Student 1]. In Part 1 we saw what quantum hardware looks like, how quantum circuits use amplitudes and interference, and that on unstructured search, Grover’s algorithm gives a quadratic speedup—which is provably optimal when there’s no structure.
+>
+> In this second half, we’ll tackle three big questions. First: if unstructured search only gives a quadratic speedup, where do the famous **exponential** quantum speedups come from? Second: can alternative physical approaches—like quantum annealing and **QUBO**—crack NP-hard optimization problems? And third: why is building useful quantum hardware so hard in practice, and how much of the current hype is real?
+
+---
+
+### Slide 14: Simon’s Algorithm — Exploiting Hidden Structure *(3.5 min)*
 *Source: `1708.03684.pdf` (Sec. 4)*
 
 **On the slide:**
 - **Problem:** Hidden secret string $\vec{a} \in \{0,1\}^n$ where $f(\vec{x}) = f(\vec{y}) \iff \vec{y} = \vec{x} \oplus \vec{a}$.
 - **Classical:** Need $\Omega(2^{n/2})$ queries to find a matching pair.
 - **Quantum ($H^{\otimes n} \to U_f \to H^{\otimes n} \to \text{Measure}$):**
-  - Destructive interference cancels every $\vec{k}$ where $\vec{k} \cdot \vec{a} \equiv 1 \pmod 2$.
+  - First $H^{\otimes n}$ puts all $2^n$ inputs in uniform superposition; second $H^{\otimes n}$ creates **destructive interference** canceling every $\vec{k}$ where $\vec{k} \cdot \vec{a} \equiv 1 \pmod 2$.
   - Every measurement gives a clean linear equation: $\vec{k} \cdot \vec{a} \equiv 0 \pmod 2$.
-- **Hybrid pattern:** Run quantum circuit $O(n)$ times $\to$ solve linear system **classically** to find $\vec{a}$!
+- **Hybrid pattern:** Run quantum circuit $O(n)$ times $\to$ solve linear system **classically** to find $\vec{a}$! *(Inspired Shor’s factoring algorithm.)*
 
 **What to say:**
-> Now let’s look at **Simon’s algorithm**, which achieves an **exponential** speedup. Here, we’re given a 2-to-1 black-box function with a hidden secret string $\vec{a}$: two inputs give the same output if and only if they differ by XOR-ing with $\vec{a}$. Classically, you have to keep querying until you stumble on a collision, which takes about $2^{n/2}$ queries.
+> To get an **exponential** speedup, a problem needs hidden mathematical structure. The textbook example is **Simon’s algorithm**. Here, we’re given a 2-to-1 black-box function with a hidden secret string $\vec{a}$: two inputs give the same output if and only if they differ by XOR-ing with $\vec{a}$. Classically, you have to keep querying until you stumble on a collision, which takes about $2^{n/2}$ queries.
 >
-> Quantumly, we apply Hadamards, query $U_f$ once, apply Hadamards again, and measure. Because of the hidden pairing, **destructive interference** completely cancels out every bitstring $\vec{k}$ whose dot product with $\vec{a}$ is 1 (mod 2). So we *only* ever measure strings $\vec{k}$ that satisfy $\vec{k} \cdot \vec{a} = 0 \pmod 2$.
+> Quantumly, the circuit is surprisingly short: apply Hadamards ($H^{\otimes n}$) to create a uniform superposition over all inputs, query the oracle $U_f$ once, apply Hadamards again, and measure. Because of the hidden pairing, **destructive interference** completely cancels out every bitstring $\vec{k}$ whose dot product with $\vec{a}$ is 1 (mod 2). So we *only* ever measure strings $\vec{k}$ that satisfy $\vec{k} \cdot \vec{a} = 0 \pmod 2$.
 >
 > Notice the **hybrid workflow**: the quantum computer doesn't hand us $\vec{a}$ directly. Instead, we run the circuit about $n$ times to collect $n$ linear equations, and then a **classical** computer solves that linear system in polynomial time. Simon’s problem itself isn’t practical, but Peter Shor asked "what if the hidden symmetry is periodicity instead of XOR?"—and that led directly to Shor’s factoring algorithm.
 
@@ -325,7 +310,7 @@
 
 ---
 
-### Slide 16: Can Physics Solve NP-Complete Problems? *(2 min)*
+### Slide 15: Can Physics Solve NP-Complete Problems? *(2.5 min)*
 *Source: `quant-ph 0502072.pdf` (Sec. 2–4)*
 
 **On the slide:**
@@ -348,7 +333,7 @@
 
 ---
 
-### Slide 17: Adiabatic QC & Quantum Annealing *(2 min)*
+### Slide 16: Adiabatic QC & Quantum Annealing *(3 min)*
 *Source: `quant-ph 0502072.pdf` (Sec. 4.2) & `what_is_a_qpu_nvidia_blogs.md`*
 
 **On the slide:**
@@ -373,7 +358,7 @@
 
 ---
 
-### Slide 18: QUBO & The Ising Model (Setting the Stage) *(2 min)*
+### Slide 17: QUBO & The Ising Model (Setting the Stage) *(3 min)*
 *Source: `student_presentation_last_year.pdf` (slides 36–39) & `teacher_presentation_last_year.pdf` (slides 53–54)*
 
 **On the slide:**
@@ -396,7 +381,7 @@
 
 ---
 
-### Slide 19: Why Building a Quantum Computer Is So Hard *(2 min)*
+### Slide 18: Why Building a Quantum Computer Is So Hard *(3 min)*
 *Source: `the quantum hype bubble is about to burst.txt` & `the quantum talk.txt`*
 
 **On the slide:**
@@ -417,7 +402,7 @@
 
 ---
 
-### Slide 20: Hype vs. Reality — NISQ & "Quantum Winter" *(1.5 min)*
+### Slide 19: Hype vs. Reality — NISQ & "Quantum Winter" *(2.5 min)*
 *Source: `the quantum hype bubble is about to burst.txt`*
 
 **On the slide:**
@@ -436,7 +421,7 @@
 
 ---
 
-### Slide 21: Takeaways & Handoff *(0.5 min)*
+### Slide 20: Takeaways & Handoff *(1.5 min)*
 
 **On the slide:**
 - **Key Takeaways:**
